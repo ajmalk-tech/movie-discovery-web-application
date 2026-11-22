@@ -1,0 +1,156 @@
+.favorites {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) 0;
+}
+
+.favorites-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0 1rem 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.favorites-eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.favorites-header h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.favorites-description {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
+
+.favorites-count {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #d9d5e1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.favorites .movies-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+  padding: 0 1rem 1rem;
+}
+
+.favorites .movie-card {
+  overflow: hidden;
+  border: 1px solid rgba(210, 200, 235, 0.09);
+  border-radius: 12px;
+  background: #1b1a22;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+  animation: favorite-enter 260ms ease-out both;
+}
+
+.favorites .movie-info {
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.favorites .movie-info h3 {
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.favorites .movie-info p {
+  color: var(--color-muted);
+}
+
+.fav-empty {
+  width: min(100%, 520px);
+  margin: auto;
+  padding: clamp(2.5rem, 7vw, 4rem) 2rem;
+  border: 1px solid rgba(210, 200, 235, 0.1);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top, rgba(167, 139, 250, 0.1), transparent 65%), #1b1a22;
+  text-align: center;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.2);
+}
+
+.empty-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  margin: 0 auto 1.4rem;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 16px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1.55rem;
+}
+
+.fav-empty h2 {
+  margin-bottom: 0.65rem;
+  color: var(--color-text);
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+}
+
+.fav-empty > p:last-child {
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+@keyframes favorite-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 540px) {
+  .favorites-header {
+    align-items: flex-start;
+    margin-right: 0.25rem;
+    margin-left: 0.25rem;
+  }
+
+  .favorites-count {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .favorites .movies-grid {
+    grid-template-columns: minmax(0, 320px);
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+  }
+}
+
+@media (min-width: 541px) and (max-width: 900px) {
+  .favorites .movies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .favorites .movies-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorites .movie-card {
+    animation: none;
+  }
+}
